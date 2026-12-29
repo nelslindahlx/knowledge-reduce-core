@@ -5,6 +5,8 @@ factory.batch_drop ingests many sources into a store in one pass, skipping
 already-ingested (unchanged) sources, and returns a run report. This is
 the building block for scheduled / watch-folder automation.
 """
+from pathlib import Path
+
 import pytest
 
 from knowledge_graph_pkg.store import KnowledgeStore
@@ -57,7 +59,7 @@ def test_scan_folder_finds_supported_files(tmp_path):
     (tmp_path / "c.html").write_text("z")
     (tmp_path / "ignore.png").write_text("binary-ish")
     found = scan_folder(str(tmp_path))
-    names = sorted(f.rsplit("/", 1)[-1] for f in found)
+    names = sorted(Path(f).name for f in found)
     assert names == ["a.txt", "b.md", "c.html"]
 
 

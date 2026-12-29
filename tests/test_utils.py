@@ -111,8 +111,13 @@ def test_extract_facts_from_url_validates_scheme_and_uses_timeout():
         )
 
     fake_requests.get = _fake_get  # type: ignore[attr-defined]
+    fake_bs4 = types.ModuleType("bs4")
+    fake_bs4.BeautifulSoup = lambda _html, _parser: types.SimpleNamespace(  # type: ignore[attr-defined]
+        title=types.SimpleNamespace(text="Demo"),
+        find=lambda _tag: types.SimpleNamespace(text="Hello"),
+    )
 
-    with patch.dict(sys.modules, {"requests": fake_requests}):
+    with patch.dict(sys.modules, {"requests": fake_requests, "bs4": fake_bs4}):
         facts = extract_facts_from_url(
             "https://example.com/article",
             lambda soup: [{"fact_statement": soup.find("p").text}],
