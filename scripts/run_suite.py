@@ -12,7 +12,7 @@ def get_test_files():
     for root, _, filenames in os.walk(test_dir):
         for f in filenames:
             if f.startswith("test_") and f.endswith(".py"):
-                rel_path = os.path.relpath(os.path.join(root, f), project_root)
+                rel_path = os.path.relpath(os.path.join(root, f), project_root).replace("\\", "/")
                 all_files.append((f, rel_path))
     return all_files
 

@@ -1,10 +1,14 @@
-# KnowledgeReduce
+# KnowledgeReduce Core (`knowledge-reduce-core`)
 
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**Distill documents into compact, reliability-rated, model-absorbable
-knowledge facts** — the "reduce" in KnowledgeReduce.
+**Distill documents and multi-model probes into compact, reliability-rated, model-absorbable knowledge facts** — the **ModelReduce** refinery, `WatcherDaemon`, `KùzuDB`/`Neo4j` graph-store layer, and 3D WebGL dashboard in the KnowledgeReduce ecosystem.
+
+> **Ecosystem Overview**
+> - **[knowledge-reduce-core](https://github.com/nelslindahlx/knowledge-reduce-core)** *(this repo)*: Pure-Python `SVOExtractor`, `ModelReduce` multi-model probing/critique/consensus refinery, MLX/SFT dataset compiler, `WatcherDaemon`, `KùzuDB`/`Neo4j` backends, 3D WebGL dashboard, and Hermes skill.
+> - **[KnowledgeReduce](https://github.com/nelslindahlx/KnowledgeReduce)**: Columnar **DuckDB + Apache Parquet** stackable knowledge-layer engine (`StackManager` set/overlay algebra, sub-15 ms Hybrid GraphRAG, and 17-tool `stdio` MCP server).
+> - **[BeliefAudit](https://github.com/nelslindahlx/BeliefAudit)**: Pre-selection open-weight model belief distillation, 4D bias matrix (`SD`, `FS`, `PV`, `DL`), multi-model leaderboard, closed-loop `BeliefShift` LoRA/guardrail compiler, and 10-tool `stdio` MCP server.
 
 This repo includes an installed Hermes skill for distillation, store inspection,
 and graph-tool dispatch. Install the package, then mirror the skill into Hermes:
